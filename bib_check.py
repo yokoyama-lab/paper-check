@@ -140,7 +140,9 @@ def main():
     for k in sorted(keys):
         hits = ents.get(k)
         if not hits:
-            print(f"  NG  {k:22} bib に無い"); bad += 1; continue
+            print(f"  NG  {k:22} bib に無い")
+            bad += 1
+            continue
         srcs = sorted({f for f, _ in hits})
         body = hits[0][1]
         notes = []
@@ -170,7 +172,7 @@ def main():
                     if st and st < 400:
                         notes.append(f"Crossref 外だが DOI は解決 → {url[:60]}")
                     else:
-                        notes.append(f"DOI が解決しない({st})");
+                        notes.append(f"DOI が解決しない({st})")
                 else:
                     notes.append(f"Crossref エラー {e.code}")
             except Exception as e:
