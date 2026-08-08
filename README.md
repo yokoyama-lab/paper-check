@@ -63,10 +63,16 @@ unchecked.  This installs the same check as a `pre-commit` hook in a manuscript
 repository, so the commit is what gets checked.
 
 ```
-./install-precommit.sh <manuscript-dir>...   # install
-./install-precommit.sh --list                # list installed
-./install-precommit.sh --uninstall <dir>...  # remove
+PAPER_CHECK_SCRIPT=/path/to/your_check.py \
+  ./install-precommit.sh <manuscript-dir>...  # install
+./install-precommit.sh --list                 # list installed
+./install-precommit.sh --uninstall <dir>...   # remove
 ```
+
+**`PAPER_CHECK_SCRIPT` is required here**, because the per-venue checker this
+was written for (`paper_check.py`) is not shipped — see *What is not here*.
+Point it at your own checker: anything that takes a directory, exits 0 on
+pass, 1 on violation, and 2 when there is nothing to check.
 
 `--list` scans `$HOME/dev/overleaf` by default; set
 `PAPER_CHECK_PROJECT_ROOT` to point it elsewhere.

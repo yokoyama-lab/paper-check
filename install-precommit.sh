@@ -18,7 +18,19 @@
 set -u
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-CHECK="$HERE/paper_check.py"
+# The checker this installs.  Defaults to the one sitting next to this script;
+# override with PAPER_CHECK_SCRIPT to install a different one.  The public
+# distribution of this repository does **not** ship `paper_check.py` (its
+# configuration table names manuscripts under submission), so anyone using this
+# script from a clone has to point it at their own checker.
+CHECK="${PAPER_CHECK_SCRIPT:-$HERE/paper_check.py}"
+if [ ! -f "$CHECK" ]; then
+  echo "検査器が見つかりません: $CHECK" >&2
+  echo "PAPER_CHECK_SCRIPT に検査器のパスを指定してください。" >&2
+  echo "  例: PAPER_CHECK_SCRIPT=/path/to/your_check.py $0 <原稿dir>" >&2
+  echo "（公開版はプロジェクト固有の paper_check.py を同梱していません）" >&2
+  exit 2
+fi
 MARK="# paper-check pre-commit v1"
 
 usage() { sed -n '2,20p' "$0"; exit 2; }
