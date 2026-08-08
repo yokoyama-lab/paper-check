@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# ローカル作業メモ。絶対パス・マシン固有の手順を含むので公開しない
+CLAUDE.md
+AGENTS.md
+
+# 開発リポジトリ（paper-check-private）側に置くもの。ここに生えたら同期ミス
+mutation/
+docs/PUBLICATION.md
