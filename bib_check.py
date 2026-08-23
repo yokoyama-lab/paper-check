@@ -110,16 +110,25 @@ def resolves(url, method="HEAD"):
 
 
 def cited_keys(projdirs):
+    """\\cite するキーを集める。ただし **同じファイルの中で
+    \\begin{thebibliography} が \\bibitem として定義しているキーは除く**。
+
+    2026-08-23: bib を使わず \\begin{thebibliography} に文献を埋め込んだ原稿があり、
+    その \\cite を毎回「bib に無い」と報告していた（誤検出）。bib に無いのが
+    正常なので、原稿側に直すものはない。"""
     keys = {}
     for d in projdirs:
         for p in glob.glob(os.path.join(d, "*.tex")):
             if os.path.islink(p):
                 continue
             t = re.sub(r"(?m)^%.*$", "", open(p, encoding="utf-8", errors="replace").read())
-            for m in re.finditer(r"\\cite\{([^}]*)\}", t):
+            embedded = {m.group(1).strip() for m
+                        in re.finditer(r"\\bibitem\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}", t)}
+            for m in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\s*\{([^}]*)\}", t):
                 for k in m.group(1).split(","):
-                    if k.strip():
-                        keys.setdefault(k.strip(), set()).add(os.path.basename(d))
+                    k = k.strip()
+                    if k and k not in embedded:
+                        keys.setdefault(k, set()).add(os.path.basename(d))
     return keys
 
 
